@@ -1,34 +1,35 @@
 # MARTINAISE · 马丁内斯黄昏港
 
-> 海把城市含在嘴里，像含着一枚生锈的硬币。
+> 在世界终结之前，瑞瓦肖还有一个黄昏。
 
-一个以《极乐迪斯科》马丁内斯港口为灵感的程序化 Three.js 互动港景。单文件、无外部贴图，用真实的各向异性桑原（Kuwahara）滤波做出厚涂油画质感。
+一个以《极乐迪斯科》（*Disco Elysium*）马丁内斯港为灵感的**纯程序化三维油画短片 + 原生 WebGL2 实时可交互港湾场景**。开场可选择播放完整 1080p 立体声影片（20s 多镜头预告片 / 18s 一镜到底摇臂版），影片结束定格在经典主画面的瞬间，无缝移交至浏览器内的实时三维场景自由探索。
 
-**[在线预览 →](https://zyxszml.github.io/disco-elysium-martinaise/)**
+**[在线体验 →](https://zyxszml.github.io/disco-elysium-martinaise/)**
 
 ![马丁内斯黄昏港](preview.jpg)
 
-## 交互
+## 体验与操控
 
-- **拖拽**：环视港口
-- **滚轮 / 双指捏合**：缩放
-- **双击**：回到默认机位
-- **SOUND**：开启或关闭程序化潮声、风与低频环境声
-- **ABOUT**：查看创作说明与参考链接
-- **Esc**：关闭说明面板
+- **开场放映**：支持切换 **20s 多镜头预告片** 或 **18s 一镜到底版**（含原创合成 48 kHz 立体声景与中文声效字幕），亦可一键跳过直接进入三维场景。
+- **实时 3D 漫游（影片结束后无缝切入）**：
+  - **左键 / 单指拖拽**：水平环视与建筑移轴俯仰（保持教堂与码头立柱竖直）
+  - **右键 / Shift + 拖拽 / 双指拖拽**：横向摇臂平移与垂直升降
+  - **滚轮 / 双指捏合**：沿视线方向推拉
+  - **WASD / 方向键 + Q / E**：自由飞行与高度调节
+  - **机位预设**：一键平滑滑向 *主画 · Martinaise*、*西港 · Cold Iron*、*东翼 · Coalition Sky*、*冰面 · Ice & Silence*
+  - **双击画布 / R**：复位至官方主画面构图；**H**：隐显控制栏；**空格**：暂停/继续场景动态
 
-## 画面与实现
+## 技术亮点
 
-- 建筑、栈桥、船、地形、木纹、剥落墙面、水面与云全部程序化生成，运行时不请求任何外部图片。
-- 分层码头、仓库、右侧尖塔、单桅帆船与防波堤构成纵深；暖金侧逆光、冷紫补光、体积雾与 bloom 叠出黄昏空气。
-- 自定义 GLSL 天空与水面着色器；水面使用 Reflector 实时反射，外加程序化雾团与灯晕。
-- 桌面端 3×3 桑原核（4 象限 × 9 采样 = 36 taps），移动端自动降为 2×2（16 taps）；保留画布颗粒与宽笔触调制。
-- 静态几何按材质合并，控制 draw call；响应式布局适配桌面与手机。
-- 只有 Three.js r169 通过 unpkg CDN 载入；其余 CSS、JS、纹理与音频全部内联。首次打开需要联网。
+- **零外部 CDN 依赖**：纯原生 WebGL2（GLSL 300 es）实时管线，无框架、无外部贴图请求。
+- **完整移植自 `Revachol_v3`**：
+  - **219,592 三角形**量化分平面压缩网格（`assets/martinaise.bin.gz`，仅 1.43 MB，浏览器原生 `DecompressionStream` 毫秒级解压）。
+  - 启动时在 GPU 上逐层实时烘焙 `256×96×128` **三维体积积云密度与光照散射场**，完整还原奶油象牙白雕塑云冠、发光轮廓边、镉橙刮刀火光与深石油青风暴斜纹。
+  - 实时平行光阴影贴图（2048×1024）与宽幅水面接触阴影图（2048×1536，覆盖 `X = -96..+96 m`），搭配实时镜面反射与铜色内湾平涂冬海。
+  - 33-tap 结构张量各向异性油画笔触后处理、画布颗粒、刮刀高光与 C1 柔和高光滚降。
+  - 5 架联盟旋翼空艇（含东翼吊运集装箱的货运空艇与延迟摆动货箱）、瘦高幽灵双帆船与浮冰实时刚体动画。
 
 ## 本地运行
-
-直接打开 `index.html` 也可以；更稳妥的方式是起一个静态服务器：
 
 ```bash
 python -m http.server 8000
@@ -38,10 +39,4 @@ python -m http.server 8000
 
 ## 说明
 
-非官方同人作品，与 ZA/UM 无关联，仅作三维与着色器练习。《极乐迪斯科》及其概念原画版权归 ZA/UM 所有。
-
-参考：
-
-- [Martinaise skyline — official concept artwork (Fan wiki archive)](https://discoelysium.fandom.com/wiki/File:Martinaise_skyline.jpg)
-- [Disco Elysium Soundtrack + Artbook — Steam](https://store.steampowered.com/app/1173140/Disco_Elysium__Soundtrack_and_Artbook/)
-- [ZA/UM — Fishing Village Concept Art (Wayback Machine)](https://web.archive.org/web/20191222023205/http://zaumstudio.com/2016/06/29/fishing-village-concept-art/)
+非官方同人三维与着色器研究，与 ZA/UM 无关联。《极乐迪斯科》及其概念原画版权归 ZA/UM 所有。全部三维网格、体积云、笔触纹理、着色器与环境声景均为纯程序化原创生成，未提取原游戏资源。
